@@ -1,0 +1,160 @@
+.navbar {
+  padding: 1rem 1.5rem;
+  background: #b45309;
+  color: white;
+}
+
+.navbar h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.shop {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  align-items: start;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #d8cfc0;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.category-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.category-tabs button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #d8cfc0;
+  border-radius: 999px;
+  background: white;
+}
+
+.category-tabs button.active {
+  background: #b45309;
+  color: white;
+  border-color: #b45309;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  border: 1px solid #e6ddcd;
+  border-radius: 10px;
+  padding: 1rem;
+  background: white;
+}
+
+.product-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.product-meta {
+  color: #6b6252;
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+}
+
+.product-price {
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.product-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pagination {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  align-items: center;
+}
+
+.pagination button {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #d8cfc0;
+  border-radius: 6px;
+  background: white;
+}
+
+.pagination button[aria-current="page"] {
+  background: #b45309;
+  color: white;
+  border-color: #b45309;
+}
+
+.cart-sidebar {
+  border: 1px solid #e6ddcd;
+  border-radius: 10px;
+  padding: 1rem;
+  background: white;
+  position: sticky;
+  top: 1.5rem;
+}
+
+.cart-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.cart-sidebar li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #f0ebe0;
+}
+
+.cart-subtotal {
+  font-weight: 600;
+}
+
+.coupon-box {
+  display: flex;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+.coupon-box input {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #d8cfc0;
+  border-radius: 6px;
+}
+
+.checkout-box .cart-total {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.checkout-box button {
+  width: 100%;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 6px;
+  background: #b45309;
+  color: white;
+  font-weight: 600;
+}
+
+[role="alert"] {
+  color: #b91c1c;
+}
