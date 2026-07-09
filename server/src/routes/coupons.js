@@ -18,12 +18,8 @@ router.post("/apply", (req, res) => {
     return res.status(400).json({ error: "Invalid coupon code" });
   }
 
-  // BUG: the response key is `amount`, but the client (and the contract of
-  // this endpoint) expects `discount`. The number is computed correctly --
-  // it's just returned under the wrong key, so `response.discount` is
-  // `undefined` on the client.
-  const amount = Math.round(subtotal * COUPON_RATES[code]);
-  res.json({ code, amount });
+  const discount = Math.round(subtotal * COUPON_RATES[code]);
+  res.json({ code, discount });
 });
 
 module.exports = router;

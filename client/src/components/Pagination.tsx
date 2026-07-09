@@ -23,20 +23,14 @@ export function Pagination({ page, totalPages, onPageChange }: PaginationProps) 
       {pages.map((p) => (
         <button
           key={p}
-          // BUG: off-by-one. This compares `p` against `page - 1`, so the
-          // button that gets `aria-current="page"` (and the active style)
-          // is always one to the LEFT of the page actually being shown.
-          aria-current={p === page - 1 ? "page" : undefined}
+          aria-current={p === page ? "page" : undefined}
           onClick={() => onPageChange(p)}
         >
           {p}
         </button>
       ))}
 
-      {/* BUG: this only disables once `page` has gone PAST `totalPages`,
-          so Next stays clickable while already on the last page, letting
-          the user request a page beyond the end of the results. */}
-      <button disabled={page > totalPages} onClick={() => onPageChange(page + 1)}>
+      <button disabled={page >= totalPages} onClick={() => onPageChange(page + 1)}>
         Next
       </button>
     </nav>

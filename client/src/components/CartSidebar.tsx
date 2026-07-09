@@ -21,10 +21,7 @@ export function CartSidebar() {
     try {
       await removeFromCart(item.productId);
     } catch {
-      // BUG: no rollback. The item above was already removed from local
-      // state; when the request fails, nothing calls `addItem(item)` to put
-      // it back, so the cart silently drifts from what the server actually
-      // has.
+      addItem(item);
       setError("Couldn't remove that item. Try again.");
     }
   }

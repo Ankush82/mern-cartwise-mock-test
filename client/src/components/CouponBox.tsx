@@ -24,12 +24,7 @@ export function CouponBox() {
     } catch (err) {
       setError((err as Error).message);
     }
-    // BUG: missing `subtotal` in the dependency array. Once this callback is
-    // memoized for a given `code`, it keeps closing over the `subtotal`
-    // value from that render -- so if the cart changes afterward without
-    // `code` also changing, clicking Apply sends a stale subtotal to the
-    // server and the discount doesn't reflect what's actually in the cart.
-  }, [code]);
+  }, [code, subtotal, setDiscount]);
 
   return (
     <div className="coupon-box">

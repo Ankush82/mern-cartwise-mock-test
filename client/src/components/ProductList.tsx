@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SearchBar } from "./SearchBar";
 import { Pagination } from "./Pagination";
 import { ProductCard } from "./ProductCard";
@@ -26,9 +26,9 @@ export function ProductList({ wishlist }: ProductListProps) {
 
   const debouncedSearch = useDebouncedValue(search, 300);
 
-  // BUG: there is no effect here that resets `page` to 1 when
-  // `debouncedSearch` or `category` changes -- searching or switching tabs
-  // while on page 3+ leaves `page` untouched.
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch, category]);
 
   const { items, totalPages, loading, error } = useProducts({
     search: debouncedSearch,

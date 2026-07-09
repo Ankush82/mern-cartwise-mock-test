@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fetchProducts } from "../api/client";
 import type { Product } from "../types/shop";
 
@@ -37,24 +37,28 @@ export function useProducts({ search, category, page, pageSize }: Params): Resul
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const requestId = useRef(0);
 
   useEffect(() => {
+    const id = ++requestId.current;
     setLoading(true);
+    setError(null);
 
-    fetchProducts({ search, category, page, pageSize }).then((result) => {
-      // BUG: no request-id / AbortController guard here. If an earlier
-      // request's response arrives after a later one (e.g. the network is
-      // slower for an earlier keystroke's request), it silently overwrites
-      // state with stale results -- "older response overwrites newer state".
-      setItems(result.items);
-      setTotal(result.total);
-      setTotalPages(result.totalPages);
-      setLoading(false);
-    });
-
-    // BUG: no `.catch` handler. A rejected request leaves `loading` stuck
-    // at `true` forever and `error` never gets set, so a failed request is
-    // silently swallowed while the UI spins indefinitely.
+    fetchProducts({ search, category, page, pageSize })
+      .then((result) => {
+        if (id !== requestId.current) return; // a newer request has since started
+        setItems(result.items);
+        setTotal(result.total);
+        setTotalPages(result.totalPages);
+      })
+      .catch((err: Error) => {
+        if (id !== requestId.current) return;
+        setError(err.message);
+      })
+      .finally(() => {
+        if (id !== requestId.current) return;
+        setLoading(false);
+      });
   }, [search, category, page, pageSize]);
 
   return { items, total, totalPages, loading, error };

@@ -29,11 +29,10 @@ export function CheckoutButton() {
   return (
     <div className="checkout-box">
       <p className="cart-total">Total: Rs. {Math.max(0, subtotal - discount)}</p>
-      {/* BUG: `disabled` only accounts for "done", not "pending" -- the
-          button stays clickable for the entire round trip of the first
-          request, so a fast double-click fires `handleCheckout` twice and
-          submits two orders. */}
-      <button disabled={status === "done" || items.length === 0} onClick={handleCheckout}>
+      <button
+        disabled={status === "pending" || status === "done" || items.length === 0}
+        onClick={handleCheckout}
+      >
         {status === "done" ? "Order placed" : "Checkout"}
       </button>
       {error && <p role="alert">{error}</p>}

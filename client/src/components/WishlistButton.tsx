@@ -17,18 +17,18 @@ interface WishlistButtonProps {
 export function WishlistButton({ productId, initialWishlisted }: WishlistButtonProps) {
   const [wishlisted, setWishlisted] = useState(initialWishlisted);
 
-  function handleClick() {
+  async function handleClick() {
     const next = !wishlisted;
     setWishlisted(next);
 
-    // BUG: these calls are fire-and-forget -- the returned promise is never
-    // awaited or given a `.catch`. If the request fails, nothing rolls the
-    // optimistic `setWishlisted(next)` above back, so the heart stays wrong
-    // forever (and a reload would reveal it was never really saved).
-    if (next) {
-      addToWishlist(productId);
-    } else {
-      removeFromWishlist(productId);
+    try {
+      if (next) {
+        await addToWishlist(productId);
+      } else {
+        await removeFromWishlist(productId);
+      }
+    } catch {
+      setWishlisted(!next);
     }
   }
 

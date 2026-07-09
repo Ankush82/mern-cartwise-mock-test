@@ -10,17 +10,20 @@ router.get("/", (req, res) => {
 
 /**
  * POST /api/cart  { productId, qty }
- * Requirement: if `productId` already has a line item in the cart, increase
- * its `qty` by the requested amount instead of adding a duplicate row.
- * Currently every call pushes a brand-new entry, so adding the same product
- * twice produces two separate line items instead of one with qty 2.
+ * If `productId` already has a line item in the cart, its `qty` is
+ * increased by the requested amount instead of adding a duplicate row.
  */
 router.post("/", (req, res) => {
   const { productId, qty = 1 } = req.body;
   const product = products.find((p) => p.id === productId);
   if (!product) return res.status(404).json({ error: "Product not found" });
 
-  store.cart.push({ productId, name: product.name, price: product.price, qty });
+  const existing = store.cart.find((item) => item.productId === productId);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    store.cart.push({ productId, name: product.name, price: product.price, qty });
+  }
   res.status(201).json(store.cart);
 });
 

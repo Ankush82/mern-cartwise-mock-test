@@ -14,13 +14,7 @@ export function useDebouncedValue<T>(value: T, delay: number): T {
 
   useEffect(() => {
     const handle = setTimeout(() => setDebounced(value), delay);
-
-    // BUG: no cleanup. Every keystroke schedules another timer, but the
-    // previous timer is never cancelled, so a burst of N rapid changes
-    // fires N separate updates instead of one -- defeating the point of
-    // debouncing (each intermediate keystroke value gets applied in turn,
-    // and anything downstream that reacts to `debounced` -- e.g. a fetch --
-    // fires once per keystroke instead of once after typing settles).
+    return () => clearTimeout(handle);
   }, [value, delay]);
 
   return debounced;

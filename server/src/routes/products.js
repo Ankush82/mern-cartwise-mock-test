@@ -11,13 +11,10 @@ const router = express.Router();
  * fetchProductsAsync), then filter and paginate it, responding 200 with
  * { items, total, page, pageSize, totalPages }.
  */
-router.get("/", (req, res) => {
+router.get("/", async (req, res) => {
   const { search = "", category = "all", page = 1, pageSize = 6 } = req.query;
 
-  // BUG: fetchProductsAsync() returns a Promise, but it's never awaited.
-  // `all` below is that pending Promise, not an array, so filterProducts
-  // immediately throws "all.filter is not a function".
-  const all = fetchProductsAsync();
+  const all = await fetchProductsAsync();
 
   const filtered = filterProducts(all, { search, category });
   const result = paginate(filtered, { page: Number(page), pageSize: Number(pageSize) });

@@ -1,19 +1,11 @@
-/**
- * Requirement: a coupon `code` is valid only if it is a key present in
- * `rates`. Currently any truthy string is accepted, so a made-up code like
- * "FREESTUFF" is (wrongly) treated as valid.
- */
+/** A coupon `code` is valid only if it is a key present in `rates`. */
 function isValidCoupon(code, rates) {
-  return Boolean(code);
+  return Boolean(code) && Object.prototype.hasOwnProperty.call(rates, code);
 }
 
-/**
- * Requirement: a checkout is valid only if `items` is a non-empty array.
- * Currently an empty array passes, letting checkout succeed with a Rs. 0
- * order and no items.
- */
+/** A checkout is valid only if `items` is a non-empty array. */
 function isValidCheckout(items) {
-  return Array.isArray(items);
+  return Array.isArray(items) && items.length > 0;
 }
 
 module.exports = { isValidCoupon, isValidCheckout };
